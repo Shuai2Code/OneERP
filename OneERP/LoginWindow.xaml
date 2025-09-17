@@ -1,0 +1,75 @@
+<Window
+    x:Class="OneERP.LoginWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="登录"
+    >
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶部标题区，居中显示 -->
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,24,0,12">
+            <TextBlock Text="一个ERP"
+                       FontSize="36"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"/>
+            <TextBlock Text="欢迎登录"
+                       FontSize="16"
+                       Opacity="0.7"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- 主内容区：左侧为空，右侧登录面板垂直居中 -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 可留空的左侧区域 -->
+            <Grid Grid.Column="0"/>
+
+            <!-- 右侧登录面板 -->
+            <Border Grid.Column="1"
+                    Width="360"
+                    Padding="24"
+                    Margin="0,0,40,0"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Right"
+                    CornerRadius="8"
+                    Background="{ThemeResource SystemControlBackgroundAltHighBrush}"
+                    BorderBrush="{ThemeResource SystemControlForegroundAltHighBrush}"
+                    BorderThickness="1"
+                    >
+                <StackPanel Spacing="12">
+                    <TextBlock Text="登录到 OneERP" FontSize="20" FontWeight="SemiBold"/>
+
+                    <TextBlock Text="账号" FontSize="12" Opacity="0.8"/>
+                    <TextBox x:Name="UsernameBox" Width="Auto" PlaceholderText="请输入账号"/>
+
+                    <TextBlock Text="密码" FontSize="12" Opacity="0.8"/>
+                    <PasswordBox x:Name="PasswordBox" Width="Auto" PlaceholderText="请输入密码"/>
+
+                    <CheckBox x:Name="RememberMeBox" Content="记住我"/>
+
+                    <Button x:Name="LoginButton"
+                            Content="登录"
+                            Click="LoginButton_Click"
+                            HorizontalAlignment="Stretch"
+                            Margin="0,6,0,0"/>
+
+                    <Button x:Name="ForgotButton"
+                            Content="忘记密码"
+                            Click="ForgotButton_Click"
+                            HorizontalAlignment="Stretch"
+                            Style="{StaticResource AccentButtonStyle}"
+                            Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

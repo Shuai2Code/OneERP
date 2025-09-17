@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "OneERP (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "OneERP (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
